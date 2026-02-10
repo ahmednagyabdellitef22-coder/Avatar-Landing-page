@@ -1,0 +1,160 @@
+/* --- 1. Reset & Global Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #01022d, #000000);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* --- 2. Container Style --- */
+.container {
+    /* دمج التدرج مع الصورة مع خاصية التثبيت */
+    background-image: linear-gradient(#0a012d80, #000000), url(../images/Main_photo.webp);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* تأثير Parallax */
+    
+    width: 85%;
+    min-height: 85vh; /* طول مرن */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    transition: background-image 0.5s ease;
+}
+
+/* تأثير الـ Hover على الحاوية بالكامل */
+.container:hover {
+    background-image: linear-gradient(to right, #0a012d60 30%, transparent), url(../images/Main_photo.webp);
+}
+
+/* --- 3. Navigation (Header) --- */
+.container nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.container h1 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem); /* حجم مرن للوجو */
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #00d2ff; /* لون مضيء */
+}
+
+.container ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.container nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 500;
+    transition: 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.container nav a:hover {
+    color: #ff0000;
+    border-bottom: 2px solid #ff0000;
+}
+
+/* --- 4. Main Content Area --- */
+main {
+    flex: 1; /* يأخذ المساحة المتبقية */
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+}
+
+main h2 {
+    /* جعل الخط ضخم ولكن يتقلص تلقائياً للأجهزة الصغيرة */
+    font-size: clamp(3rem, 10vw, 6rem);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    line-height: 1;
+    font-weight: 900;
+    text-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+}
+
+main p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 90%;
+}
+
+/* --- 5. Button Style --- */
+[type="button"] {
+    padding: 12px 35px;
+    font-size: 1.1em;
+    color: #ffffff;
+    background-color: transparent;
+    border: 2px solid #ffffff;
+    border-radius: 30px; /* شكل كبسولة عصري */
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+}
+
+[type="button"]:hover {
+    background-color: #ffffff;
+    color: #000000;
+    transform: translateY(-5px); /* حركة خفيفة للأعلى */
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+}
+
+/* --- 6. Media Queries الشاملة لكل الأجهزة --- */
+@media (max-width: 992px) {
+    .container {
+        width: 95% !important;
+        height: auto !important;
+        padding: 30px 20px !important;
+    }
+
+    main {
+        width: 100% !important;
+        align-items: center !important;
+        text-align: center !important;
+        margin: 50px 0;
+    }
+
+    .container nav {
+        flex-direction: column !important;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container ul {
+        gap: 15px !important;
+    }
+    
+    .container nav a {
+        font-size: 0.9em !important;
+    }
+
+    [type="button"] {
+        width: 100%;
+    }
+}
